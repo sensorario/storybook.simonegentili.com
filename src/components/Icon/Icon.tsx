@@ -45,7 +45,16 @@ export type IconName =
     | 'books'
     | 'zap'
     | 'wrench'
-    | 'file-text';
+    | 'file-text'
+    | 'target'
+    | 'trophy'
+    | 'home'
+    | 'pill'
+    | 'brain'
+    | 'puzzle'
+    | 'broom'
+    | 'handshake'
+    | 'stethoscope';
 
 const ICON_PATHS: Record<IconName, React.ReactNode> = {
     menu: (
@@ -319,6 +328,77 @@ const ICON_PATHS: Record<IconName, React.ReactNode> = {
             <line x1="9" y1="9" x2="11" y2="9" />
             <line x1="9" y1="13" x2="15" y2="13" />
             <line x1="9" y1="17" x2="15" y2="17" />
+        </>
+    ),
+    // Three rings: something to aim at (quadrato's goal task type).
+    target: (
+        <>
+            <circle cx="12" cy="12" r="9" />
+            <circle cx="12" cy="12" r="5.5" />
+            <circle cx="12" cy="12" r="2" />
+        </>
+    ),
+    // A cup with two handles on a stem and a base: a goal reached.
+    trophy: (
+        <>
+            <path d="M7 4h10v5a5 5 0 0 1-10 0z" />
+            <path d="M7 6H4.5v1a3.5 3.5 0 0 0 3.3 3.5" />
+            <path d="M17 6h2.5v1a3.5 3.5 0 0 1-3.3 3.5" />
+            <line x1="12" y1="14" x2="12" y2="17.5" />
+            <path d="M9 20.5h6l-.8-3h-4.4z" />
+        </>
+    ),
+    // A house: the start, the list of an app's sections (Hermes Metis' Home).
+    home: (
+        <>
+            <path d="M3.5 11 12 4l8.5 7" />
+            <path d="M5.5 9.5V20h4.5v-5.5h4V20h4.5V9.5" />
+        </>
+    ),
+    // A capsule, tilted, its two halves: medications (Hermes Metis' Farmaci).
+    pill: (
+        <g transform="rotate(-45 12 12)">
+            <rect x="3" y="8.25" width="18" height="7.5" rx="3.75" />
+            <line x1="12" y1="8.25" x2="12" y2="15.75" />
+        </g>
+    ),
+    // Two hemispheres seen from above, a fold on each: thoughts (Hermes Metis' ABC).
+    brain: (
+        <>
+            <path d="M12 5.5C10.6 3.6 7.2 3.9 6.6 6.4 4.4 6.8 3.4 9.3 4.6 11.1 3.3 12.8 4.1 15.3 6.3 15.8 6.7 18.4 10.1 19.6 12 18" />
+            <path d="M12 5.5C13.4 3.6 16.8 3.9 17.4 6.4 19.6 6.8 20.6 9.3 19.4 11.1 20.7 12.8 19.9 15.3 17.7 15.8 17.3 18.4 13.9 19.6 12 18" />
+            <line x1="12" y1="5.5" x2="12" y2="18" />
+            <path d="M4.6 11.1C6 11.6 7.5 11.3 8.5 10" />
+            <path d="M19.4 11.1C18 11.6 16.5 11.3 15.5 10" />
+        </>
+    ),
+    // A jigsaw piece, a knob on top and one on the right: what doesn't fit (Hermes Metis' Problematiche).
+    puzzle: <path d="M4 7.5h4.5a2 2 0 1 1 4 0H17V12a2 2 0 1 1 0 4v4.5H4z" />,
+    // A broom, its handle up to the right, its bristles bound: housework (Hermes Metis' Attività).
+    broom: (
+        <>
+            <line x1="20" y1="4" x2="12.5" y2="11.5" />
+            <path d="M10.5 10 14 13.5 12 15.5 8.5 20 4 15.5 8.5 12z" />
+            <line x1="6.5" y1="17.8" x2="9.5" y2="14.8" />
+        </>
+    ),
+    // Two hands clasped: someone alongside (Hermes Metis' Terapeuti).
+    handshake: (
+        <>
+            <path d="M2 11l4-4h3" />
+            <path d="M22 11l-4-4h-4l-4.5 4 1.5 1.5 3-2.5 4.5 4" />
+            <path d="M5 12l5.5 5.5a1.5 1.5 0 0 0 2-2l-1.5-1.5" />
+            <path d="M13 15.5l.5.5a1.5 1.5 0 0 0 2-2" />
+        </>
+    ),
+    // Ear tips, the tube down to the chest piece: care (Hermes Metis' Pazienti).
+    stethoscope: (
+        <>
+            <path d="M5 3v5a4 4 0 0 0 8 0V3" />
+            <line x1="4" y1="3" x2="6" y2="3" />
+            <line x1="12" y1="3" x2="14" y2="3" />
+            <path d="M9 12v2.5a5 5 0 0 0 10 0V14" />
+            <circle cx="19" cy="11.5" r="2.5" />
         </>
     ),
 };

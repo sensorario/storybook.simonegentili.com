@@ -64,6 +64,15 @@ const ALL_NAMES: IconName[] = [
     'zap',
     'wrench',
     'file-text',
+    'target',
+    'trophy',
+    'home',
+    'pill',
+    'brain',
+    'puzzle',
+    'broom',
+    'handshake',
+    'stethoscope',
 ];
 
 export const AllIcons: Story = {
