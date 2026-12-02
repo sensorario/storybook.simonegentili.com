@@ -73,6 +73,9 @@ const ALL_NAMES: IconName[] = [
     'broom',
     'handshake',
     'stethoscope',
+    'notebook',
+    'dice',
+    'feather',
 ];
 
 export const AllIcons: Story = {

@@ -22,6 +22,8 @@
         "label": "Applications",
         "loading": "Chargement…",
         "loadFailed": "Impossible de charger les applications.",
+        "search": "Rechercher une application…",
+        "noMatch": "Aucune application de ce nom.",
         "locked": "accès sur demande"
     },
     "setPassword": {

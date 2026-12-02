@@ -22,6 +22,8 @@
         "label": "アプリ",
         "loading": "読み込み中…",
         "loadFailed": "アプリを読み込めませんでした。",
+        "search": "アプリを検索…",
+        "noMatch": "この名前のアプリはありません。",
         "locked": "申請によりアクセス可能"
     },
     "setPassword": {

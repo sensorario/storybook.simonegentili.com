@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
+import { Fragment, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent as ReactKeyboardEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Icon } from '../Icon/Icon';
 import { Logo } from '../Logo/Logo';
@@ -33,6 +33,9 @@ const groupsOf = (apps: LauncherApp[]): LauncherApp[][] => {
     return recent.length > 0 && others.length > 0 ? [recent, others] : [apps];
 };
 
+// Names compared without case and accents: "gantt" finds "Gantt", "scacchi" finds "Scacchì".
+const fold = (text: string): string => text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+
 interface AppLauncherProps {
     /** Endpoint returning `{ apps: LauncherApp[] }` - the enabled apps, managed from Heimdall. */
     appsUrl?: string;
@@ -56,6 +59,10 @@ export const AppLauncher = ({ appsUrl = DEFAULT_APPS_URL, label, token = null }:
     const rootRef = useRef<HTMLDivElement>(null);
     const toggleRef = useRef<HTMLButtonElement>(null);
     const [panelStyle, setPanelStyle] = useState<CSSProperties>({});
+    const [query, setQuery] = useState('');
+    const searchRef = useRef<HTMLInputElement>(null);
+    const needle = fold(query.trim());
+    const matches = apps !== null && needle !== '' ? apps.filter((app) => fold(app.name).includes(needle)) : null;
 
     // The panel is position: fixed, placed from the button on every open, resize and scroll:
     // an absolute panel gets clipped by any ancestor that hides overflow (e.g. a short page's
@@ -107,10 +114,53 @@ export const AppLauncher = ({ appsUrl = DEFAULT_APPS_URL, label, token = null }:
         };
     }, [open]);
 
+    useEffect(() => {
+        if (open && apps !== null) searchRef.current?.focus();
+    }, [open, apps]);
+
     const toggle = () => {
         if (!open) setFailed(false);
+        setQuery('');
         setOpen(!open);
     };
+
+    // Enter goes to the first app the search leaves.
+    const handleSearchKeyDown = (e: ReactKeyboardEvent<HTMLInputElement>) => {
+        if (e.key === 'Enter' && matches && matches.length > 0) window.location.assign(matches[0].url);
+    };
+
+    const appItem = (app: LauncherApp) => (
+        <li key={app.url}>
+            <a
+                href={app.url}
+                className={[
+                    'sg-app-launcher-app',
+                    new URL(app.url).origin === window.location.origin ? 'current' : '',
+                    app.locked ? 'locked' : '',
+                ]
+                    .filter(Boolean)
+                    .join(' ')}
+                title={app.locked ? `${app.name}: ${t('launcher.locked')}` : undefined}
+            >
+                <span
+                    className="sg-app-launcher-tile"
+                    aria-hidden="true"
+                    style={app.color ? ({ '--tile-bg': app.color } as CSSProperties) : undefined}
+                >
+                    {isLogoKey(app.icon) ? <Logo name={app.icon} size={22} /> : app.name.charAt(0).toUpperCase()}
+                    {app.locked && (
+                        <span className="sg-app-launcher-lock">
+                            <Icon name="lock" size={12} />
+                        </span>
+                    )}
+                </span>
+                <span className="sg-app-launcher-name">
+                    {app.name}
+                    {app.locked && <span className="sg-visually-hidden"> ({t('launcher.locked')})</span>}
+                </span>
+            </a>
+        </li>
+    );
 
     return (
         <div className="sg-app-launcher" ref={rootRef}>
@@ -132,45 +182,30 @@ export const AppLauncher = ({ appsUrl = DEFAULT_APPS_URL, label, token = null }:
                     ) : apps === null ? (
                         <p className="sg-app-launcher-message">{t('launcher.loading')}</p>
                     ) : (
-                        groupsOf(apps).map((group, index) => (
-                            <Fragment key={index}>
-                                {index > 0 && <hr className="sg-app-launcher-separator" />}
-                                <ul className="sg-app-launcher-grid">
-                                    {group.map((app) => (
-                                        <li key={app.url}>
-                                            <a
-                                                href={app.url}
-                                                className={[
-                                                    'sg-app-launcher-app',
-                                                    new URL(app.url).origin === window.location.origin ? 'current' : '',
-                                                    app.locked ? 'locked' : '',
-                                                ]
-                                                    .filter(Boolean)
-                                                    .join(' ')}
-                                                title={app.locked ? `${app.name}: ${t('launcher.locked')}` : undefined}
-                                            >
-                                                <span
-                                                    className="sg-app-launcher-tile"
-                                                    aria-hidden="true"
-                                                    style={app.color ? ({ '--tile-bg': app.color } as CSSProperties) : undefined}
-                                                >
-                                                    {isLogoKey(app.icon) ? <Logo name={app.icon} size={22} /> : app.name.charAt(0).toUpperCase()}
-                                                    {app.locked && (
-                                                        <span className="sg-app-launcher-lock">
-                                                            <Icon name="lock" size={12} />
-                                                        </span>
-                                                    )}
-                                                </span>
-                                                <span className="sg-app-launcher-name">
-                                                    {app.name}
-                                                    {app.locked && <span className="sg-visually-hidden"> ({t('launcher.locked')})</span>}
-                                                </span>
-                                            </a>
-                                        </li>
-                                    ))}
-                                </ul>
-                            </Fragment>
-                        ))
+                        <>
+                            <input
+                                ref={searchRef}
+                                type="search"
+                                className="sg-app-launcher-search"
+                                placeholder={t('launcher.search')}
+                                aria-label={t('launcher.search')}
+                                value={query}
+                                onChange={(e) => setQuery(e.target.value)}
+                                onKeyDown={handleSearchKeyDown}
+                            />
+                            {matches === null ? (
+                                groupsOf(apps).map((group, index) => (
+                                    <Fragment key={index}>
+                                        {index > 0 && <hr className="sg-app-launcher-separator" />}
+                                        <ul className="sg-app-launcher-grid">{group.map(appItem)}</ul>
+                                    </Fragment>
+                                ))
+                            ) : matches.length === 0 ? (
+                                <p className="sg-app-launcher-message">{t('launcher.noMatch')}</p>
+                            ) : (
+                                <ul className="sg-app-launcher-grid">{matches.map(appItem)}</ul>
+                            )}
+                        </>
                     )}
                 </div>
             )}

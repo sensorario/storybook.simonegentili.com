@@ -54,7 +54,10 @@ export type IconName =
     | 'puzzle'
     | 'broom'
     | 'handshake'
-    | 'stethoscope';
+    | 'stethoscope'
+    | 'notebook'
+    | 'dice'
+    | 'feather';
 
 const ICON_PATHS: Record<IconName, React.ReactNode> = {
     menu: (
@@ -399,6 +402,28 @@ const ICON_PATHS: Record<IconName, React.ReactNode> = {
             <line x1="12" y1="3" x2="14" y2="3" />
             <path d="M9 12v2.5a5 5 0 0 0 10 0V14" />
             <circle cx="19" cy="11.5" r="2.5" />
+        </>
+    ),
+    notebook: (
+        <>
+            <rect x="5" y="3" width="14" height="18" rx="2" />
+            <line x1="9" y1="3" x2="9" y2="21" />
+            <line x1="12" y1="8" x2="16" y2="8" />
+            <line x1="12" y1="12" x2="16" y2="12" />
+        </>
+    ),
+    dice: (
+        <>
+            <rect x="3.5" y="3.5" width="17" height="17" rx="3" />
+            <circle cx="8.5" cy="8.5" r="1" />
+            <circle cx="12" cy="12" r="1" />
+            <circle cx="15.5" cy="15.5" r="1" />
+        </>
+    ),
+    feather: (
+        <>
+            <path d="M20 4C14 4 9 8 8 14l-2 6 6-2c6-1 10-6 10-12z" />
+            <line x1="4" y1="20" x2="12" y2="12" />
         </>
     ),
 };

@@ -22,6 +22,8 @@
         "label": "Apps",
         "loading": "Loading…",
         "loadFailed": "Unable to load the apps.",
+        "search": "Search an app…",
+        "noMatch": "No app with this name.",
         "locked": "access on request"
     },
     "setPassword": {

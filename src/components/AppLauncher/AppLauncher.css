@@ -137,3 +137,16 @@
   clip: rect(0 0 0 0);
   white-space: nowrap;
 }
+
+.sg-app-launcher-search {
+  box-sizing: border-box;
+  width: calc(100% - 8px);
+  margin: 4px 4px 8px;
+  padding: 8px 10px;
+  border: 1px solid #c8c8c8;
+  border-radius: 10px;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+  font-size: 14px;
+}
