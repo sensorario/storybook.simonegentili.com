@@ -74,13 +74,3 @@
   padding: 0;
   list-style: none;
 }
-
-.sg-access-gate-recent a {
-  display: inline-block;
-  padding: 6px 14px;
-  border: 1px solid var(--primary-border);
-  border-radius: 999px;
-  color: var(--sg-text);
-  text-decoration: none;
-  background: var(--modal-bg);
-}

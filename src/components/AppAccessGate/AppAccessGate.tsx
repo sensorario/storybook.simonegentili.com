@@ -2,6 +2,10 @@ import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { sgI18n } from '../../i18n';
 import { Button } from '../Button/Button';
+import { Logo } from '../Logo/Logo';
+import { isLogoKey } from '../Logo/logos';
+import type { CSSProperties } from 'react';
+import '../AppLauncher/AppLauncher.css';
 import './AppAccessGate.css';
 
 export const DEFAULT_HEIMDALL_URL = 'https://api.simonegentili.com/heimdall';
@@ -20,6 +24,8 @@ type RecentApp = {
     url: string;
     locked?: boolean;
     recent?: boolean;
+    color?: string | null;
+    icon?: string | null;
 };
 
 interface AppAccessGateProps {
@@ -121,7 +127,16 @@ export const AppAccessGate = ({ token, heimdallUrl = DEFAULT_HEIMDALL_URL }: App
                     <ul>
                         {recentApps.map((recent) => (
                             <li key={recent.url}>
-                                <a href={recent.url}>{recent.name}</a>
+                                <a href={recent.url} className="sg-app-launcher-app">
+                                    <span
+                                        className="sg-app-launcher-tile"
+                                        aria-hidden="true"
+                                        style={recent.color ? ({ '--tile-bg': recent.color } as CSSProperties) : undefined}
+                                    >
+                                        {isLogoKey(recent.icon) ? <Logo name={recent.icon} size={22} /> : recent.name.charAt(0).toUpperCase()}
+                                    </span>
+                                    <span className="sg-app-launcher-name">{recent.name}</span>
+                                </a>
                             </li>
                         ))}
                     </ul>
