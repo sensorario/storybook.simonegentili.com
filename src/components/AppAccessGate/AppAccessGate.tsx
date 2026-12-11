@@ -15,6 +15,13 @@ type AccessApp = {
     access: Access;
 };
 
+type RecentApp = {
+    name: string;
+    url: string;
+    locked?: boolean;
+    recent?: boolean;
+};
+
 interface AppAccessGateProps {
     /** Logged-in user's JWT. Without it there's nothing to check: the app's own login flow applies. */
     token: string | null;
@@ -43,6 +50,7 @@ export const AppAccessGate = ({ token, heimdallUrl = DEFAULT_HEIMDALL_URL }: App
     const [checked, setChecked] = useState<{ token: string; app: AccessApp | null } | null>(null);
     const [sending, setSending] = useState(false);
     const [failed, setFailed] = useState(false);
+    const [recentApps, setRecentApps] = useState<RecentApp[]>([]);
 
     useEffect(() => {
         if (!token) return;
@@ -53,8 +61,17 @@ export const AppAccessGate = ({ token, heimdallUrl = DEFAULT_HEIMDALL_URL }: App
     }, [token, heimdallUrl]);
 
     const app = checked?.token === token ? checked.app : null;
+    const blocked = !!token && app !== null && app.access !== 'open' && app.access !== 'approved';
 
-    if (!token || app === null || app.access === 'open' || app.access === 'approved') return null;
+    useEffect(() => {
+        if (!token || !blocked) return;
+        fetch(`${heimdallUrl}/launcher`, { headers: { Authorization: `Bearer ${token}` } })
+            .then((res) => (res.ok ? res.json() : Promise.reject(res.status)))
+            .then((data: { apps: RecentApp[] }) => setRecentApps(data.apps.filter((a) => a.recent && !a.locked)))
+            .catch(() => setRecentApps([]));
+    }, [token, blocked, heimdallUrl]);
+
+    if (!blocked || app === null) return null;
 
     const requestAccess = async () => {
         setSending(true);
@@ -79,6 +96,7 @@ export const AppAccessGate = ({ token, heimdallUrl = DEFAULT_HEIMDALL_URL }: App
 
     return (
         <div className="sg-access-gate" role="dialog" aria-modal="true" aria-labelledby="sg-access-gate-title">
+            <div className="sg-access-gate-body">
             <div className="sg-access-gate-card">
                 <h2 id="sg-access-gate-title">{t('accessGate.title', { app: app.name })}</h2>
                 {app.access === 'pending' ? (
@@ -96,6 +114,19 @@ export const AppAccessGate = ({ token, heimdallUrl = DEFAULT_HEIMDALL_URL }: App
                         />
                     </>
                 )}
+            </div>
+            {recentApps.length > 0 && (
+                <nav className="sg-access-gate-recent" aria-label={t('accessGate.recent')}>
+                    <h3>{t('accessGate.recent')}</h3>
+                    <ul>
+                        {recentApps.map((recent) => (
+                            <li key={recent.url}>
+                                <a href={recent.url}>{recent.name}</a>
+                            </li>
+                        ))}
+                    </ul>
+                </nav>
+            )}
             </div>
         </div>
     );

@@ -16,7 +16,8 @@
         "none": "Para usar esta aplicación debes pedir acceso a un administrador.",
         "failed": "No se pudo enviar, inténtalo de nuevo.",
         "sending": "Enviando…",
-        "request": "Solicitar acceso"
+        "request": "Solicitar acceso",
+        "recent": "Usadas recientemente"
     },
     "launcher": {
         "label": "Aplicaciones",

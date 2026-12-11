@@ -16,7 +16,8 @@
         "none": "To use this app you need to ask an administrator for access.",
         "failed": "Sending failed, please try again.",
         "sending": "Sending…",
-        "request": "Request access"
+        "request": "Request access",
+        "recent": "Recently used"
     },
     "launcher": {
         "label": "Apps",

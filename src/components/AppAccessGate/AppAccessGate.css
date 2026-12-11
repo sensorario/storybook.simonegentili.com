@@ -39,3 +39,48 @@
 .sg-access-gate-card .sg-access-gate-error {
   color: var(--sg-danger);
 }
+
+.sg-access-gate {
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+.sg-access-gate-body {
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+.sg-access-gate-recent {
+  max-width: 420px;
+  text-align: center;
+  color: var(--sg-text);
+}
+
+.sg-access-gate-recent h3 {
+  margin: 0 0 12px;
+  font-size: var(--font-size-h2, 1rem);
+  color: var(--ink-muted);
+}
+
+.sg-access-gate-recent ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sg-access-gate-recent a {
+  display: inline-block;
+  padding: 6px 14px;
+  border: 1px solid var(--primary-border);
+  border-radius: 999px;
+  color: var(--sg-text);
+  text-decoration: none;
+  background: var(--modal-bg);
+}

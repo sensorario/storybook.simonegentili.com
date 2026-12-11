@@ -16,7 +16,8 @@
         "none": "Um diese App zu nutzen, musst du einen Administrator um Zugriff bitten.",
         "failed": "Senden fehlgeschlagen, bitte versuche es erneut.",
         "sending": "Wird gesendet…",
-        "request": "Zugriff anfragen"
+        "request": "Zugriff anfragen",
+        "recent": "Kürzlich genutzt"
     },
     "launcher": {
         "label": "Apps",
